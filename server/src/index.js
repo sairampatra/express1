@@ -1,6 +1,6 @@
 import express from "express" ;
 import cors from "cors"
-
+import apiRouter from "./router/v1/apiRouter.js"
 const app = express()
 
 app.use(express.json())
@@ -17,6 +17,7 @@ app.get("/",(req,res)=>{
         success:true
     })
 })
+app.use("/api",apiRouter)
 app.listen(PORT,()=>{
     console.log(`server start heigola ethi ${PORT}`)
 })
